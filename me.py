@@ -1,0 +1,6 @@
+print("Hello! My name is Yasli Kanimba.")
+print("I'm from Rwanda.")
+print("In my free time, I enjoy watching TvShows and playing video games.")
+print("By going to college, I hope to gain knowledge and skills that will help me succeed in my career.")
+print("I have written code in Python, c++, c and JavaScript. My favorite programming language is javascript.")
+print("I'm a really good cook and I love experimenting with new recipes.")
