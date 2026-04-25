@@ -2,7 +2,7 @@ import requests
 import sys
 
 
-STAGING_URL = "https://5ynt2pkdth.execute-api.us-west-2.amazonaws.com/staging"
+STAGING_URL = "https://5ynt2pkdth.execute-api.us-west-2.amazonaws.com/staging/processCard-staging"
 
 print("Starting Staging API Tests...")
 tests_passed = True
