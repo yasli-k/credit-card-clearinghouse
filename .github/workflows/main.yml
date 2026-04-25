@@ -1,0 +1,66 @@
+name: CI/CD Pipeline
+
+# Trigger the action whenever you push to the 'main' branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  # JOB 1: Push code to Staging
+  deploy-staging:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-west-2
+
+      - name: Zip and Deploy to Staging Lambda
+        run: |
+          zip deploy.zip lambda_function.py 
+          aws lambda update-function-code --function-name processCard-staging --zip-file fileb://deploy.zip
+
+  # JOB 2: Run tests against Staging
+  test-staging:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.9"
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Run Test Script
+        run: python test_staging.py
+
+  # JOB 3: Push code to Production IF tests pass
+  deploy-production:
+    needs: test-staging
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-west-2
+
+      - name: Zip and Deploy to Production Lambda
+        run: |
+          zip deploy.zip lambda_function.py
+          aws lambda update-function-code --function-name processCard --zip-file fileb://deploy.zip
