@@ -12,6 +12,11 @@ def lambda_handler(event, context):
     
     try:
         body = json.loads(event['body'])
+        if 'cc_num' not in body and 'card_num' not in body:
+            return {
+                'statusCode': 400, 
+                'body': 'Invalid: bad or missing card info'
+            }
         merchant = body.get('merchant_name')
         token = body.get('merchant_token')
         target_bank = body.get('bank')
