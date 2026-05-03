@@ -16,7 +16,7 @@ with open("bank_test_accounts_all_strings.csv", "r") as f:
 
 log_file = open("simulator_log.txt", "w")
 
-for i in range(50):
+for i in range(500):
     # pick a random account
     acct = random.choice(accounts)
     
